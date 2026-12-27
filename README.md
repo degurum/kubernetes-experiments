@@ -24,6 +24,19 @@ Kubernetesの挙動を段階的に検証し、再現できる手順・manifest�
 - `results/`: 条件・観測事実・結論・限界を整理した結果
 - `articles/`: 検証結果から作る記事草稿
 
+## Codex Cloud
+
+実機がない環境でも、[CI](.github/workflows/trivy.yml) と同じ対象をローカルで検査できます。Linux の Bash と Trivy（CI は v0.75.0）を用意し、リポジトリのルートで実行します。環境提供の `/workspace/.setup/activate` に Trivy のパスが設定されている場合は、提供元と内容を確認して同じ Bash で `. /workspace/.setup/activate` を実行します。
+
+```bash
+trivy --version
+bash scripts/check-cloud.sh
+```
+
+Markdown を含む秘密情報の検査と、`experiments/` 以下の設定検査（HIGH・CRITICAL）を行います。ローカルのキャッシュ、なければ Trivy 内蔵のルールを使うため、CI と結果が異なる場合があります。検出または検査エラーは非ゼロ終了です。YAML がない場合もディレクトリを検査し、YAML が対象外だったことを表示します。
+
+実際の API 応答、権限、監査ログ、後片付けは実験時に確認し、[結果](results/) に検証条件とともに記録します。静的検査のために認証情報を持ち込んだり、ラボを作成したりする必要はありません。
+
 ## 公開する記録
 
 秘密値、トークン、秘密鍵、Authorizationヘッダー、kubeconfig、生ログ、不要なAWS識別情報はcommitしません。ログ例は公開用に無害化した抜粋を使います。記事の公開は別途判断します。
