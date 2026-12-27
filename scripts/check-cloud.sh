@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Local checks for a checkout without cluster credentials or registry access.
 set -euo pipefail
+unset CDPATH
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 if ! command -v trivy >/dev/null; then
