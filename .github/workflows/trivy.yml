@@ -30,14 +30,5 @@ jobs:
           version: v0.75.0
           cache: false
 
-      - name: Scan repository secrets, including Markdown
-        run: >-
-          trivy fs --scanners secret --secret-config trivy-secret.yaml
-          --skip-dirs .git --exit-code 1 --no-progress .
-
-      - name: Scan experiment misconfigurations
-        run: |
-          if [ -z "$(find experiments -type f \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
-            echo 'No YAML files in experiments/: no Kubernetes manifests to assess.'
-          fi
-          trivy fs --scanners misconfig --severity HIGH,CRITICAL --exit-code 1 --no-progress experiments/
+      - name: Scan repository secrets and available experiment configurations
+        run: bash scripts/check-cloud.sh --ci
